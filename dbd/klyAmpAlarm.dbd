@@ -2232,6 +2232,7 @@ recordtype(aai) {
     %    long (*read_aai)(struct aaiRecord *prec); /*returns: (-1,0)=>(failure,success)*/
     %} aaidset;
     %#define HAS_aaidset
+    %#define AAI_POSTS_NORD
     %#define AAI_DEVINIT_PASS1 2
     %
     %#include "callback.h"
@@ -2648,6 +2649,7 @@ recordtype(aao) {
     %    long (*write_aao)(struct aaoRecord *prec); /*returns: (-1,0)=>(failure,success)*/
     %} aaodset;
     %#define HAS_aaodset
+    %#define AAO_POSTS_NORD
     %
     %#include "callback.h"
     field(NAME, DBF_STRING) {
@@ -4597,6 +4599,16 @@ recordtype(bi) {
         interest(3)
         prompt("Last Value Monitored")
     }
+    field(AFTC, DBF_DOUBLE) {
+        promptgroup("70 - Alarm")
+        interest(1)
+        prompt("Alarm Filter Time Constant")
+    }
+    field(AFVL, DBF_DOUBLE) {
+        special(SPC_NOMOD)
+        interest(3)
+        prompt("Alarm Filter Value")
+    }
     field(SIOL, DBF_INLINK) {
         promptgroup("90 - Simulate")
         interest(1)
@@ -5467,55 +5479,46 @@ recordtype(calc) {
     }
     field(INPM, DBF_INLINK) {
         promptgroup("43 - Input M-R")
-        special(SPC_MOD)
         interest(1)
         prompt("Input M")
     }
     field(INPN, DBF_INLINK) {
         promptgroup("43 - Input M-R")
-        special(SPC_MOD)
         interest(1)
         prompt("Input N")
     }
     field(INPO, DBF_INLINK) {
         promptgroup("43 - Input M-R")
-        special(SPC_MOD)
         interest(1)
         prompt("Input O")
     }
     field(INPP, DBF_INLINK) {
         promptgroup("43 - Input M-R")
-        special(SPC_MOD)
         interest(1)
         prompt("Input P")
     }
     field(INPQ, DBF_INLINK) {
         promptgroup("43 - Input M-R")
-        special(SPC_MOD)
         interest(1)
         prompt("Input Q")
     }
     field(INPR, DBF_INLINK) {
         promptgroup("43 - Input M-R")
-        special(SPC_MOD)
         interest(1)
         prompt("Input R")
     }
     field(INPS, DBF_INLINK) {
         promptgroup("44 - Input S-U")
-        special(SPC_MOD)
         interest(1)
         prompt("Input S")
     }
     field(INPT, DBF_INLINK) {
         promptgroup("44 - Input S-U")
-        special(SPC_MOD)
         interest(1)
         prompt("Input T")
     }
     field(INPU, DBF_INLINK) {
         promptgroup("44 - Input S-U")
-        special(SPC_MOD)
         interest(1)
         prompt("Input U")
     }
@@ -12500,7 +12503,7 @@ recordtype(mbbiDirect) {
     %struct mbbiDirectRecord;
     %typedef struct mbbidirectdset {
     %    dset common; /* init_record returns: (-1,0) => (failure, success)*/
-    %    long (*read_mbbi)(struct mbbiDirectRecord *prec); /* (0, 2) => (success, success no convert)*/
+    %    long (*read_mbbiDirect)(struct mbbiDirectRecord *prec); /* (0, 2) => (success, success no convert)*/
     %} mbbidirectdset;
     %#define HAS_mbbidirectdset
     %
@@ -13862,7 +13865,7 @@ recordtype(mbboDirect) {
     %struct mbboDirectRecord;
     %typedef struct mbbodirectdset {
     %    dset common; /*init_record returns: (0, 2)=>(success, success no convert)*/
-    %    long (*write_mbbo)(struct mbboDirectRecord *prec); /*returns: (0, 2)=>(success, success no convert)*/
+    %    long (*write_mbboDirect)(struct mbboDirectRecord *prec); /*returns: (0, 2)=>(success, success no convert)*/
     %} mbbodirectdset;
     %#define HAS_mbbodirectdset
     %
@@ -18221,6 +18224,7 @@ recordtype(subArray) {
     %    long (*read_sa)(struct subArrayRecord *prec); /*returns: (-1,0)=>(failure,success)*/
     %} sadset;
     %#define HAS_sadset
+    %#define SA_POSTS_NORD
     %
     field(NAME, DBF_STRING) {
         special(SPC_NOMOD)
@@ -18587,6 +18591,7 @@ recordtype(waveform) {
     %    long (*read_wf)(struct waveformRecord *prec); /*returns: (-1,0)=>(failure,success)*/
     %} wfdset;
     %#define HAS_wfdset
+    %#define WF_POSTS_NORD
     %
     %#include "callback.h"
     field(NAME, DBF_STRING) {

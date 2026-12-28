@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2003 Argonne National Laboratory
+#
+# SPDX-License-Identifier: EPICS
+
 TOP=../..
 
 include $(TOP)/configure/CONFIG
@@ -22,7 +26,7 @@ klyAmpAlarm_DBD += asSupport.dbd
 klyAmpAlarm_DBD += reccaster.dbd
 
 # Add all the support libraries needed by this IOC
-klyAmpAlarm_LIBS += caPutLog devIocStats autosave seq pv reccaster pvDatabase qsrv pvaClient pvAccessIOC pvAccess pvAccessCA nt pvData
+klyAmpAlarm_LIBS +=  caPutLog devIocStats autosave seq pv reccaster pvDatabase qsrv pvaClient pvAccessIOC pvAccess pvAccessCA nt pvData
 
 # klyAmpAlarm_registerRecordDeviceDriver.cpp derives from klyAmpAlarm.dbd
 klyAmpAlarm_SRCS += klyAmpAlarm_registerRecordDeviceDriver.cpp
